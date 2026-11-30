@@ -436,6 +436,7 @@ function renderRight() {
     else {
       const bn = store.get('bn', false);
       b.innerHTML = '<div class="exhead"><h2>' + (bn ? 'Code-এর ব্যাখ্যা' : 'How the code works') + '</h2><button class="bbtn ' + (bn ? 'on' : '') + '" data-act="toggleBn" title="' + (bn ? 'Switch to English' : 'Show in Banglish') + '">B</button></div>' +
+        (ex.basics ? '<h3>' + (bn ? 'আগে basics' : 'Basics first') + '</h3><ul class="steps ' + (bn ? 'bn' : '') + '">' + (bn ? ex.basics.bn : ex.basics.en).map(t => '<li>' + t + '</li>').join('') + '</ul><h3>' + (bn ? 'এবার code' : 'Now the code') + '</h3>' : '') +
         '<ul class="steps ' + (bn ? 'bn' : '') + '">' + (bn ? ex.bn : ex.en).map(t => '<li>' + t + '</li>').join('') + '</ul>';
     }
   } else if (rTab === 'e') {

@@ -1,41 +1,31 @@
 program a6q3
     implicit none
-    integer, parameter :: inf = 9999
-    integer :: d(8,8), n, ne, np, i, j, k, t, wt
-    character(len=1) :: p, q
-    character(len=8) :: v = 'abcdefgz'
+    integer :: d(8,8), i, j, k, t, wt
+    character :: v(8) = (/ 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'z' /)
     open(10, file='in_a6q3.txt')
     open(20, file='out_a6q3.txt')
-    read(10,*) n, ne
-    d = inf
-    do i = 1, n
+    d = 9999
+    do i = 1, 8
         d(i,i) = 0
     end do
-    do t = 1, ne
-        read(10,*) p, q, wt
-        i = index(v, p)
-        j = index(v, q)
+    do t = 1, 12
+        read(10,*) i, j, wt
         d(i,j) = wt
         d(j,i) = wt
     end do
-    do i = 1, n
-        do j = 1, n
-            do k = 1, n
-                if (d(j,i) + d(i,k) < d(j,k)) d(j,k) = d(j,i) + d(i,k)
+    do i = 1, 8
+        do j = 1, 8
+            do k = 1, 8
+                d(j,k) = min(d(j,k), d(j,i) + d(i,k))
             end do
         end do
     end do
-    write(20,*) 'Shortest distance between each pair of vertices'
-    write(20,'(4x, 8a5)') (v(i:i), i = 1, n)
-    do i = 1, n
-        write(20,'(a4, 8i5)') v(i:i), (d(i,j), j = 1, n)
+    write(20,'(a4, 8a5)') ' ', v
+    do i = 1, 8
+        write(20,'(a4, 8i5)') v(i), (d(i,j), j = 1, 8)
     end do
-    write(20,*)
-    read(10,*) np
-    do t = 1, np
-        read(10,*) p, q
-        i = index(v, p)
-        j = index(v, q)
-        write(20,'(5a, i4)') ' Shortest path length between ', p, ' and ', q, ' = ', d(i,j)
+    do t = 1, 5
+        read(10,*) i, j
+        write(20,*) v(i), ' to ', v(j), ' =', d(i,j)
     end do
 end program a6q3
