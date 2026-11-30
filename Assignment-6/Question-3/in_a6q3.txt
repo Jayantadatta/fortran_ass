@@ -1,0 +1,19 @@
+8 12
+a b 4
+a c 3
+b c 2
+b d 5
+c d 3
+c e 6
+d e 1
+d f 5
+e g 5
+f g 2
+f z 7
+g z 4
+5
+a z
+a d
+a f
+c f
+b z

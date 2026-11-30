@@ -1,6 +1,6 @@
 # Fortran Assignments (AMTH 250, Math Lab II)
 
-Easy Fortran 90 programs for Assignments 1 to 5.
+Easy Fortran 90 programs for Assignments 1 to 6.
 Department of Applied Mathematics, University of Dhaka, Second Year B.S. (Honors) 2025-2026.
 
 Every question has its own folder with the program (`.f90`), the input file (`in...txt`, where the question needs input) and the output file (`out...txt`) produced by that program.
@@ -11,6 +11,7 @@ Assignment-2/Question-1/ ... Question-5/     (a2qY.f90, out2qY.txt)
 Assignment-3/Question-1/ ... Question-4/     (a3qY.f90, in_a3qY.txt, out_a3qY.txt)
 Assignment-4/Question-1/ ... Question-11/    (a4qY.f90, in4qY.txt, out4qY.txt)
 Assignment-5/Question-1/ ... Question-5/     (a5qY.f90, in_a5qY.txt, out_a5qY.txt)
+Assignment-6/Question-1/ ... Question-4/     (a6qY.f90, in_a6qY.txt, out_a6qY.txt)
 ```
 
 File names follow each assignment sheet.
@@ -32,6 +33,7 @@ In Code::Blocks: save the program as `.f90`, keep the input file in the same fol
 - Assignment 2 Q1 stops when the half-width of the bracketing interval is below 1e-4. Q2 stops when two successive iterates differ by less than 0.5e-6. Q3, Q4 and Q5 stop when `|Pn - Pn-1|` is below 1e-5, 1e-4 and 0.5e-5.
 - Assignment 2 Q5 lists four initial guesses, so the output has four tables (the sheet says three). The equation has two real roots: 0.61906 and 1.51213.
 - Assignment 4 Q2 uses three variables W (warm), H (home) and AC (AC on): A = AC -> (W and H), B = (not W or not H) -> not AC.
+- Assignment 6 Q1 uses a fixed random seed, so the list repeats with the same compiler but can differ with another one.
 
 
 ## Practice lab

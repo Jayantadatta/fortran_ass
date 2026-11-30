@@ -1,0 +1,24 @@
+ Checking the given circuits
+ a b c d e a   Hamilton circuit, total weight =   27
+ a b c b e a   not a Hamilton circuit
+ a b c d e b   not a Hamilton circuit
+
+ All Hamilton circuits starting from a
+ Circuit        Weight
+ a b c d e a      27
+ a b c e d a      23
+ a b d c e a      30
+ a b d e c a      26
+ a b e c d a      20
+ a b e d c a      20
+ a c b d e a      35
+ a c b e d a      25
+ a c d b e a      32
+ a c e b d a      28
+ a d b c e a      35
+ a d c b e a      29
+
+ Minimum total weight =   20
+ Hamilton circuit(s) with minimum total weight:
+ a b e c d a
+ a b e d c a

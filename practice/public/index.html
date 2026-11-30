@@ -204,6 +204,7 @@ table.grid{border-collapse:collapse;width:100%;font:12px var(--ui)}
 <script src="explain-a3.js"></script>
 <script src="explain-a4.js"></script>
 <script src="explain-a5.js"></script>
+<script src="explain-a6.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -439,7 +440,7 @@ function renderRight() {
     }
   } else if (rTab === 'e') {
     b.innerHTML = locked() ? lock('The expected output') : cur.expected.map(f => '<h3>' + esc(f.name) + '</h3><pre>' + esc(f.content) + '</pre>').join('') +
-      (q.manual ? '<p><i>Random numbers: yours will differ.</i></p>' : '');
+      (q.manual || q.random ? '<p><i>Random numbers: yours will differ.</i></p>' : '');
   } else if (rTab === 's') {
     if (locked()) b.innerHTML = lock('The solution');
     else if (mode !== 'copy' && !D.peeked && !D.passed) b.innerHTML = '<div class="lock"><p>The solution is hidden in this mode.</p><p>If you look now, this attempt will not count as a clean exam pass.</p><button class="btn warn" data-act="peek">Reveal solution</button></div>';
@@ -574,18 +575,33 @@ function cmpFile(mine, exp, manual) {
   }
   return values(exp).length ? 'values' : 'fail';
 }
+// own random list: 50 numbers in 1..500, later the same 50 sorted, with 1225 comparisons, the right swap count and k-th smallest
+function checkSorted(s, p) {
+  const v = values(s), n = 50, k = parseInt(p.inputs[0].content, 10);
+  for (let i = 0; i + 2 * n <= v.length; i++) {
+    const a = v.slice(i, i + n);
+    if (!a.every(x => Number.isInteger(x) && x >= 1 && x <= 500)) continue;
+    const b = a.slice().sort((x, y) => x - y);
+    let inv = 0; for (let x = 0; x < n; x++) for (let y = x + 1; y < n; y++) if (a[x] > a[y]) inv++;
+    for (let j = i + n; j + n <= v.length; j++) if (b.every((x, t) => x === v[j + t])) {
+      const rest = v.slice(j + n);
+      if (inv > 0 && rest.includes(1225) && rest.includes(inv) && rest.includes(b[k - 1])) return 'manual';
+    }
+  }
+  return 'fail';
+}
 function evaluate(p, res) {
   if (res.error) return { pass: false, level: 'compile', summary: res.error, details: [] };
   if (!res.compile.ok) return { pass: false, level: 'compile', summary: 'NOT BUILT: fix the build errors first (see Build messages).', details: [] };
   if (res.run.timedOut) return { pass: false, level: 'runtime', summary: 'TIME LIMIT: the program did not finish in 10 seconds. A loop never reaches its exit condition.', details: [] };
   const outs = {}; for (const o of res.outputs) outs[o.name.toLowerCase()] = o;
-  const manual = !!info[p.id].manual, details = []; let worst = 'exact', nameErr = false;
+  const manual = !!(info[p.id].manual || info[p.id].random), details = []; let worst = 'exact', nameErr = false;
   const rank = { exact: 0, manual: 0, format: 1, values: 2, fail: 3 };
   for (const e of p.expected) {
     let o = outs[e.name.toLowerCase()], mineName = e.name;
     if (!o && p.expected.length === 1 && res.outputs.length === 1) { o = res.outputs[0]; mineName = o.name; nameErr = true; }
     if (!o) { details.push({ name: e.name, exp: e.content, mine: null }); worst = 'fail'; nameErr = nameErr || 'missing'; continue; }
-    const lv = cmpFile(o.content, e.content, manual);
+    const lv = info[p.id].random ? checkSorted(o.content, p) : cmpFile(o.content, e.content, manual);
     details.push({ name: e.name, mineName, exp: e.content, mine: o.content, manual });
     if (rank[lv] > rank[worst]) worst = lv;
   }
@@ -593,6 +609,7 @@ function evaluate(p, res) {
   if (nameErr === 'missing') return { pass: false, level: 'fail', details, summary: 'OUTPUT FILE MISSING: expected ' + p.expected.map(e => e.name).join(', ') + '. Your program created: ' + (res.outputs.map(o => o.name).join(', ') || 'nothing') + '.' + rt };
   if (worst === 'fail') return { pass: false, level: 'fail', details, summary: 'WRONG OUTPUT: the highlighted lines differ from the expected result.' + rt };
   if (nameErr) return { pass: false, level: 'name', details, summary: 'RIGHT VALUES, WRONG FILE NAME: the sheet requires ' + p.expected[0].name + ' but you wrote ' + details[0].mineName + '.' };
+  if (info[p.id].random) return { pass: true, level: worst, details, summary: 'PASS: your list is sorted correctly, and the comparisons, swaps and k-th smallest are right. Check part (d) by eye.' };
   const S = { exact: 'PASS: your output matches the expected output exactly.', format: 'PASS: every value matches (only the spacing differs).', values: 'PASS: all expected values are present (your labels or layout differ).', manual: 'PASS: all files exist with the right layout (random numbers are not compared).' };
   return { pass: true, level: worst, details, summary: S[worst] };
 }

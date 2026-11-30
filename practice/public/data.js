@@ -83,6 +83,47 @@ Use suitable numerical differentiation formulas to find the velocity and acceler
 <ol type="a"><li>Composite trapezoidal rule</li><li>Composite Simpson's 1/3 rule</li><li>Composite Simpson's 3/8 rule</li><li>Composite Weddle's rule</li></ol>
 The exact value is Q = 60 ln(6.76). Compare the approximations in a table including absolute and percentage errors.` },
   a5q5: { t: 'Romberg integration', topic: 'Numerical integration', h: `Power P(t) = t<sup>2</sup> cos(t) watts. Energy E = &int;<sub>0</sub><sup>&pi;/4</sup> t<sup>2</sup> cos(t) dt. Using <b>Romberg integration</b>, approximate E correct to five decimal places. Display the complete Romberg table and compare with the exact value E = &radic;2 (&pi;<sup>2</sup>/32 + &pi;/4 &minus; 1).` },
+  a6q1: { random: true, t: 'Random list: sorting and searching', topic: 'Sorting, searching', h: `<ol type="a"><li>Generate a list of 50 random integers between 1 and 500.</li>
+<li>Using the <b>Bubble Sort</b> algorithm, arrange the numbers in ascending order and count the total number of comparisons and swaps.
+<pre>for i := 1 to n - 1
+    for j := 1 to n - i
+        if a(j) &gt; a(j+1) then interchange a(j) and a(j+1)</pre></li>
+<li>Using the <b>Insertion Sort</b> algorithm, arrange the numbers in ascending order and determine the k-th smallest element, where k is specified by the user.
+<pre>for j := 2 to n
+    i := 1
+    while a(j) &gt; a(i)
+        i := i + 1
+    m := a(j)
+    for k := 0 to j - i - 1
+        a(j-k) := a(j-k-1)
+    a(i) := m</pre></li>
+<li>Using the <b>Binary Search</b> algorithm, search for three given values in the sorted list and display their positions if found; otherwise report that they are not present.
+<pre>i := 1 ; j := n
+while i &lt; j
+    m := floor((i + j)/2)
+    if x &gt; a(m) then i := m + 1
+    else j := m
+if x = a(i) then location := i
+else location := 0</pre></li></ol>Input file: k, then the three values to search.<br><i>Your list may differ from the expected one. The checker tests whether your own list is sorted properly, whether the counts are right, and whether the k-th smallest is right.</i>` },
+  a6q2: { t: 'Hamilton circuit of minimum weight', topic: 'Graphs', h: `Determine whether a given circuit is a <b>Hamilton circuit</b> or not and, if it is, calculate its total weight. Also determine the Hamilton circuit with minimum total weight for the weighted graph:<svg viewBox="0 0 260 220" width="260" style="max-width:100%;display:block;margin:6px 0;font:13px Segoe UI,sans-serif"><line x1="80" y1="30" x2="190" y2="30" stroke="#555"/><line x1="190" y1="30" x2="230" y2="115" stroke="#555"/><line x1="230" y1="115" x2="135" y2="190" stroke="#555"/><line x1="135" y1="190" x2="35" y2="115" stroke="#555"/><line x1="80" y1="30" x2="35" y2="115" stroke="#555"/><line x1="80" y1="30" x2="230" y2="115" stroke="#555"/><line x1="80" y1="30" x2="135" y2="190" stroke="#555"/><line x1="190" y1="30" x2="35" y2="115" stroke="#555"/><line x1="190" y1="30" x2="135" y2="190" stroke="#555"/><line x1="230" y1="115" x2="35" y2="115" stroke="#555"/><text x="135" y="26" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">3</text><text x="224" y="70" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">10</text><text x="192" y="164" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">6</text><text x="76" y="166" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">1</text><text x="46" y="72" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">7</text><text x="160" y="74" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">8</text><text x="108" y="146" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">4</text><text x="108" y="74" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">2</text><text x="164" y="146" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">9</text><text x="133" y="111" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">5</text><circle cx="80" cy="30" r="4"/><text x="74" y="20" text-anchor="middle" font-style="italic">a</text><circle cx="190" cy="30" r="4"/><text x="198" y="20" text-anchor="middle" font-style="italic">b</text><circle cx="230" cy="115" r="4"/><text x="244" y="120" text-anchor="middle" font-style="italic">c</text><circle cx="135" cy="190" r="4"/><text x="135" y="210" text-anchor="middle" font-style="italic">d</text><circle cx="35" cy="115" r="4"/><text x="20" y="120" text-anchor="middle" font-style="italic">e</text></svg>
+Input file: the 5 x 5 weight matrix (order a, b, c, d, e), the number of circuits to check, then the circuits.` },
+  a6q3: { t: 'Floyd-Warshall shortest paths', topic: 'Graphs', h: `Using the <b>Floyd-Warshall</b> algorithm, find the length of a shortest path between each pair of vertices:<svg viewBox="0 0 400 150" width="400" style="max-width:100%;display:block;margin:6px 0;font:13px Segoe UI,sans-serif"><line x1="30" y1="75" x2="110" y2="30" stroke="#555"/><line x1="30" y1="75" x2="110" y2="120" stroke="#555"/><line x1="110" y1="30" x2="110" y2="120" stroke="#555"/><line x1="110" y1="30" x2="200" y2="30" stroke="#555"/><line x1="110" y1="120" x2="200" y2="30" stroke="#555"/><line x1="110" y1="120" x2="200" y2="120" stroke="#555"/><line x1="200" y1="30" x2="200" y2="120" stroke="#555"/><line x1="200" y1="30" x2="290" y2="30" stroke="#555"/><line x1="200" y1="120" x2="290" y2="120" stroke="#555"/><line x1="290" y1="30" x2="290" y2="120" stroke="#555"/><line x1="290" y1="30" x2="370" y2="75" stroke="#555"/><line x1="290" y1="120" x2="370" y2="75" stroke="#555"/><text x="64" y="48" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">4</text><text x="64" y="112" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">3</text><text x="100" y="80" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">2</text><text x="155" y="25" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">5</text><text x="148" y="78" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">3</text><text x="155" y="136" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">6</text><text x="209" y="80" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">1</text><text x="245" y="25" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">5</text><text x="245" y="136" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">5</text><text x="280" y="80" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">2</text><text x="338" y="48" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">7</text><text x="338" y="112" text-anchor="middle" fill="#00008b" stroke="#fff" stroke-width="4" paint-order="stroke">4</text><circle cx="30" cy="75" r="4"/><text x="16" y="80" text-anchor="middle" font-style="italic">a</text><circle cx="110" cy="30" r="4"/><text x="110" y="20" text-anchor="middle" font-style="italic">b</text><circle cx="110" cy="120" r="4"/><text x="110" y="142" text-anchor="middle" font-style="italic">c</text><circle cx="200" cy="30" r="4"/><text x="200" y="20" text-anchor="middle" font-style="italic">d</text><circle cx="200" cy="120" r="4"/><text x="200" y="142" text-anchor="middle" font-style="italic">e</text><circle cx="290" cy="30" r="4"/><text x="290" y="20" text-anchor="middle" font-style="italic">f</text><circle cx="290" cy="120" r="4"/><text x="290" y="142" text-anchor="middle" font-style="italic">g</text><circle cx="370" cy="75" r="4"/><text x="386" y="80" text-anchor="middle" font-style="italic">z</text></svg>
+(a) a and z &nbsp; (b) a and d &nbsp; (c) a and f &nbsp; (d) c and f &nbsp; (e) b and z
+<pre>d(vi,vj) := w(vi,vj)     (infinity if there is no edge)
+for i := 1 to n
+    for j := 1 to n
+        for k := 1 to n
+            if d(vj,vi) + d(vi,vk) &lt; d(vj,vk)
+                then d(vj,vk) := d(vj,vi) + d(vi,vk)</pre>
+Input file: vertices and edges, each edge with its weight, then the pairs.` },
+  a6q4: { t: 'Base b expansion', topic: 'Number systems', h: `<ol type="a"><li>Read a positive integer n and a base b (b &gt; 1) and find the base b expansion of n using the <b>Constructing Base b Expansions</b> algorithm. Verify the result by converting it back to decimal.</li>
+<li>Test the program for n = 750 with b = 2, b = 5 and b = 8.</li></ol>
+<pre>q := n ; k := 0
+while q /= 0
+    a(k) := q mod b
+    q := q div b
+    k := k + 1
+return (a(k-1) ... a(1) a(0))</pre>` },
 };
 
 window.CHEATSHEET = `
@@ -191,6 +232,16 @@ Simpson 1/3    h/3  * ( f0 + 4*odd + 2*even + fn )                n even
 Simpson 3/8    3h/8 * ( f0 + 3*(not multiple of 3) + 2*(multiple of 3) + fn )   n multiple of 3
 Weddle         3h/10 * sum over blocks of 6: f0 + 5f1 + f2 + 6f3 + f4 + 5f5 + f6
 Romberg        R(k,1) trapezoid with 2**(k-1) strips ; R(k,j) = R(k,j-1) + (R(k,j-1) - R(k-1,j-1)) / (4**(j-1) - 1)</pre>
+
+<h3>Sorting, searching, graphs, bases</h3>
+<pre>Random 1..500   call random_number(r) ; a(i) = int(500*r) + 1
+Swap            t = a(j) ; a(j) = a(j+1) ; a(j+1) = t
+Bubble          do i = 1, n-1 ; do j = 1, n-i ; swap if a(j) &gt; a(j+1)
+Insertion       find i with a(j) &lt;= a(i) ; m = a(j) ; shift right ; a(i) = m
+Binary search   mid = (l+r)/2 ; if x &gt; a(mid) then l = mid+1 else r = mid
+Floyd           d(j,k) = min(d(j,k), d(j,i) + d(i,k))     middle vertex i = OUTER loop
+Base b          a(k) = mod(q,b) ; q = q/b ; k = k+1       print a(k-1) .. a(0)
+Back to decimal back = back*b + a(i)   for i = k-1, 0, -1</pre>
 `;
 
 window.CHECKLIST = `
