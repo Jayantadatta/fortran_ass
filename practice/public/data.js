@@ -283,19 +283,18 @@ Base b          a(k) = mod(q,b) ; q = q/b ; k = k+1       print a(k-1) .. a(0)
 Back to decimal back = back*b + a(i)   for i = k-1, 0, -1</pre>
 
 <h3>Linear systems</h3>
-<pre>Swap rows       row = a(k,:) ; a(k,:) = a(p,:) ; a(p,:) = row
-Pivot row       p = k - 1 + maxloc(abs(a(k:n,k)), 1)
-Eliminate       a(i,:) = a(i,:) - a(i,k)/a(k,k)*a(k,:)     i = k+1..n
-Back subst.     x(i) = (a(i,n+1) - sum(a(i,i+1:n)*x(i+1:n)))/a(i,i)   i = n..1
-Zero row        0 = 0 : infinitely many    0 = nonzero : no solution
-One unknown     (a(i,n+1) - sum(a(i,1:n)*x) + a(i,i)*x(i))/a(i,i)
-Jacobi          use OLD x only: y(i) = ... ; then x = y
-Gauss-Seidel    write straight into x(i)
-SOR             x(i) = (1-w)*x(i) + w*(Gauss-Seidel value)
-Error           err = maxval(abs(new - old))   stop when err &lt; 1d-3
-LU (Doolittle)  u(i,j) = a(i,j) - sum(l(i,1:i-1)*u(1:i-1,j))
-                l(j,i) = (a(j,i) - sum(l(j,1:i-1)*u(1:i-1,i)))/u(i,i)
-                LY = B forward, then UX = Y backward</pre>
+<pre>Read matrix     read(10,*) (a(i,:), i = 1, n)
+Eliminate       a(i,:) = a(i,:) - a(i,k)/a(k,k)*a(k,:)     k = 1..n-1, i = k+1..n
+Back subst.     x = 0 ; x(i) = (b - sum(a(i,:)*x))/a(i,i)   i = n..1
+Last row        number*x = number : unique    0 = 0 : infinite    0 = nonzero : none
+Biggest pivot   p = maxloc(abs(a(k:n,k)), 1) + k - 1
+Swap rows       row = a(k,:) ; a(k,:) = a(p,:) ; a(p,:) = row
+LU              l(i,k) = u(i,k)/u(k,k) while eliminating ; LY = B down, UX = Y up
+
+Iterations      y = x ; one line for every i ; err = maxval(abs(x - y)) ; exit if err &lt; 1d-3
+Jacobi          x(i) = y(i) +   (b - sum(a(i,:)*y))/a(i,i)
+Gauss-Seidel    x(i) = x(i) +   (b - sum(a(i,:)*x))/a(i,i)
+SOR             x(i) = x(i) + w*(b - sum(a(i,:)*x))/a(i,i)</pre>
 `;
 
 window.CHECKLIST = `

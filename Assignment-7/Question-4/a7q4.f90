@@ -1,31 +1,25 @@
 program a7q4
     implicit none
-    integer, parameter :: n = 6
     integer :: i, k
-    real(8) :: a(n,n+1), row(n+1), x(n), y(n), err
+    real(8) :: a(6,7), row(7), x(6), y(6), err
     open(10, file='in7q4.txt')
     open(20, file='out7q4.txt')
-    do i = 1, n
+    do i = 1, 6
         read(10,*) row
-        a(maxloc(abs(row(1:n)), 1), :) = row
+        k = maxloc(abs(row(1:6)), 1)
+        a(k,:) = row
     end do
-    write(20,*) 'Rearranged (diagonally dominant) system:'
-    do i = 1, n
-        write(20,'(7f7.1)') a(i,:)
-    end do
+    write(20,*) 'Rearranged system'
+    write(20,'(7f8.1)') (a(i,:), i = 1, 6)
+    write(20,'(a)') '   k         x1         x2         x3         x4         x5         x6      Error'
     x = 0
-    err = 1
-    k = 0
-    write(20,'(/,a)') ' Gauss-Seidel method, TOL = 1e-3'
-    write(20,'(a)') '   k      x1        x2        x3        x4        x5        x6      Error'
-    write(20,'(i4,6f10.6)') k, x
-    do while (err >= 1d-3)
-        k = k + 1
+    do k = 1, 100
         y = x
-        do i = 1, n
-            x(i) = (a(i,n+1) - sum(a(i,1:n)*x) + a(i,i)*x(i))/a(i,i)
+        do i = 1, 6
+            x(i) = x(i) + (a(i,7) - sum(a(i,1:6)*x))/a(i,i)
         end do
         err = maxval(abs(x - y))
-        write(20,'(i4,7f10.6)') k, x, err
+        write(20,'(i4, 7f11.6)') k, x, err
+        if (err < 1d-3) exit
     end do
 end program a7q4
