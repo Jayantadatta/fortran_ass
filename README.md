@@ -40,7 +40,7 @@ In Code::Blocks: save the program as `.f90`, keep the input file in the same fol
 
 ## Online version
 
-The practice lab also runs as a website (deployed on Vercel from this repo). Code is compiled and run online by Compiler Explorer (godbolt.org, gfortran 14.2), and progress is saved in your browser. Locally, `practice/Start Practice.bat` still uses your own gfortran.
+The practice lab also runs as a website (deployed on Vercel from this repo). Code is compiled and run online by Compiler Explorer (godbolt.org, gfortran 14.2), and progress is saved in your browser. Every check is kept in **My saves** (right panel), you can name your own versions (Ctrl+Shift+S), give keyboard input in the **Program input** tab, and move everything to another device with **File > Download backup / Load backup**. Locally, `practice/Start Practice.bat` still uses your own gfortran.
 
 ## Practice lab
 
