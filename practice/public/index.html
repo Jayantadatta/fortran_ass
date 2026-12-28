@@ -51,6 +51,8 @@ button{font:inherit;color:inherit}
 #left{width:226px;margin:2px}
 #center{flex:1;display:flex;flex-direction:column;min-width:0;margin:2px 0}
 #right{width:440px;margin:2px}
+@media (max-width:760px){html,body{height:auto}body{overflow:auto}#main{flex-direction:column}
+#left{width:auto;height:170px}#center{height:78vh;margin:2px}#right{width:auto;height:70vh}#logs{height:150px}}
 .hide{display:none!important}
 .tabs{display:flex;background:var(--face);border-bottom:1px solid var(--edge);padding:2px 2px 0;gap:1px;overflow:hidden;flex-shrink:0}
 .tab{padding:3px 9px;border:1px solid var(--edge);border-bottom:none;background:#e3e3e3;border-radius:3px 3px 0 0;white-space:nowrap;cursor:default;display:flex;gap:6px;align-items:center;margin-bottom:-1px}
@@ -200,6 +202,7 @@ table.grid{border-collapse:collapse;width:100%;font:12px var(--ui)}
 
 <script src="data.js"></script>
 <script src="accept.js"></script>
+<script src="online.js"></script>
 <script src="explain-a1.js"></script>
 <script src="explain-a2.js"></script>
 <script src="explain-a3.js"></script>

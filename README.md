@@ -38,6 +38,10 @@ In Code::Blocks: save the program as `.f90`, keep the input file in the same fol
 - Assignment 7 Q4: the sheet prints the 4th equation as x2 + 15x3 - x5 = 18, which cannot be made diagonally dominant, so 15x4 is used. The unnumbered SOR problem is Q6.
 
 
+## Online version
+
+The practice lab also runs as a website (deployed on Vercel from this repo). Code is compiled and run online by Compiler Explorer (godbolt.org, gfortran 14.2), and progress is saved in your browser. Locally, `practice/Start Practice.bat` still uses your own gfortran.
+
 ## Practice lab
 
 `practice/` is a small Code::Blocks-style practice page for these programs: type a solution, press F9 to build and run it with gfortran, and check the output against the `out...` file. It has copy-type, fill-the-gaps and exam modes, plus a timed mock exam.

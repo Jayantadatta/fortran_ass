@@ -1,0 +1,6 @@
+{
+  "buildCommand": "node practice/build-web.js",
+  "outputDirectory": "practice/public",
+  "framework": null,
+  "installCommand": ""
+}
