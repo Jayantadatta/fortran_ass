@@ -199,12 +199,14 @@ table.grid{border-collapse:collapse;width:100%;font:12px var(--ui)}
 <div id="con"><div id="conwin"><div id="contitle"><span id="conname"></span><span>&#8212; &#9744; &times;</span></div><pre id="conout"></pre></div></div>
 
 <script src="data.js"></script>
+<script src="accept.js"></script>
 <script src="explain-a1.js"></script>
 <script src="explain-a2.js"></script>
 <script src="explain-a3.js"></script>
 <script src="explain-a4.js"></script>
 <script src="explain-a5.js"></script>
 <script src="explain-a6.js"></script>
+<script src="explain-a7.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -597,13 +599,16 @@ function evaluate(p, res) {
   if (res.run.timedOut) return { pass: false, level: 'runtime', summary: 'TIME LIMIT: the program did not finish in 10 seconds. A loop never reaches its exit condition.', details: [] };
   const outs = {}; for (const o of res.outputs) outs[o.name.toLowerCase()] = o;
   const manual = !!(info[p.id].manual || info[p.id].random), details = []; let worst = 'exact', nameErr = false;
-  const rank = { exact: 0, manual: 0, format: 1, values: 2, fail: 3 };
+  const rank = { exact: 0, manual: 0, format: 1, values: 2, other: 2, fail: 3 };
   for (const e of p.expected) {
     let o = outs[e.name.toLowerCase()], mineName = e.name;
     if (!o && p.expected.length === 1 && res.outputs.length === 1) { o = res.outputs[0]; mineName = o.name; nameErr = true; }
     if (!o) { details.push({ name: e.name, exp: e.content, mine: null }); worst = 'fail'; nameErr = nameErr || 'missing'; continue; }
-    const lv = info[p.id].random ? checkSorted(o.content, p) : cmpFile(o.content, e.content, manual);
-    details.push({ name: e.name, mineName, exp: e.content, mine: o.content, manual });
+    let lv = info[p.id].random ? checkSorted(o.content, p) : cmpFile(o.content, e.content, manual);
+    // another correct solution may use other steps, labels or layout: then only the required answers count
+    if (lv === 'fail' && acceptOther(p.id, o.content)) lv = 'other';
+    else if (lv === 'values' && acceptOther(p.id, o.content) === false) lv = 'fail';
+    details.push({ name: e.name, mineName, exp: e.content, mine: o.content, manual: manual || lv === 'other' });
     if (rank[lv] > rank[worst]) worst = lv;
   }
   const rt = res.run.code !== 0 ? ' The program also stopped with a runtime error (see the console).' : '';
@@ -611,7 +616,7 @@ function evaluate(p, res) {
   if (worst === 'fail') return { pass: false, level: 'fail', details, summary: 'WRONG OUTPUT: the highlighted lines differ from the expected result.' + rt };
   if (nameErr) return { pass: false, level: 'name', details, summary: 'RIGHT VALUES, WRONG FILE NAME: the sheet requires ' + p.expected[0].name + ' but you wrote ' + details[0].mineName + '.' };
   if (info[p.id].random) return { pass: true, level: worst, details, summary: 'PASS: your list is sorted correctly, and the comparisons, swaps and k-th smallest are right. Check part (d) by eye.' };
-  const S = { exact: 'PASS: your output matches the expected output exactly.', format: 'PASS: every value matches (only the spacing differs).', values: 'PASS: all expected values are present (your labels or layout differ).', manual: 'PASS: all files exist with the right layout (random numbers are not compared).' };
+  const S = { exact: 'PASS: your output matches the expected output exactly.', format: 'PASS: every value matches (only the spacing differs).', values: 'PASS: all expected values are present (your labels or layout differ).', other: 'PASS: your answers are right. Your method, steps or layout differ from the sample, and that is fine.', manual: 'PASS: all files exist with the right layout (random numbers are not compared).' };
   return { pass: true, level: worst, details, summary: S[worst] };
 }
 

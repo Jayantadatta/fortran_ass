@@ -1,6 +1,6 @@
 # Fortran Assignments (AMTH 250, Math Lab II)
 
-Easy Fortran 90 programs for Assignments 1 to 6.
+Easy Fortran 90 programs for Assignments 1 to 7.
 Department of Applied Mathematics, University of Dhaka, Second Year B.S. (Honors) 2025-2026.
 
 Every question has its own folder with the program (`.f90`), the input file (`in...txt`, where the question needs input) and the output file (`out...txt`) produced by that program.
@@ -12,6 +12,7 @@ Assignment-3/Question-1/ ... Question-4/     (a3qY.f90, in_a3qY.txt, out_a3qY.tx
 Assignment-4/Question-1/ ... Question-11/    (a4qY.f90, in4qY.txt, out4qY.txt)
 Assignment-5/Question-1/ ... Question-5/     (a5qY.f90, in_a5qY.txt, out_a5qY.txt)
 Assignment-6/Question-1/ ... Question-4/     (a6qY.f90, in_a6qY.txt, out_a6qY.txt)
+Assignment-7/Question-1/ ... Question-6/     (a7qY.f90, in7qY.txt, out7qY.txt)
 ```
 
 File names follow each assignment sheet.
@@ -34,6 +35,7 @@ In Code::Blocks: save the program as `.f90`, keep the input file in the same fol
 - Assignment 2 Q5 lists four initial guesses, so the output has four tables (the sheet says three). The equation has two real roots: 0.61906 and 1.51213.
 - Assignment 4 Q2 uses three variables W (warm), H (home) and AC (AC on): A = AC -> (W and H), B = (not W or not H) -> not AC.
 - Assignment 6 Q1 uses a random list, so the numbers change on every run. In Q2 and Q3 the vertices are numbered (a = 1, b = 2, ...).
+- Assignment 7 Q4: the sheet prints the 4th equation as x2 + 15x3 - x5 = 18, which cannot be made diagonally dominant, so 15x4 is used. The unnumbered SOR problem is Q6.
 
 
 ## Practice lab

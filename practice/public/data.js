@@ -124,6 +124,45 @@ while q /= 0
     q := q div b
     k := k + 1
 return (a(k-1) ... a(1) a(0))</pre>` },
+  a7q1: { t: 'Gaussian elimination: unique, infinite or none', topic: 'Linear systems', h: `Solve each system by <b>Gaussian elimination</b>. Find the unknowns and state whether the system has a unique solution, infinitely many solutions, or no solution.
+<ol type="a"><li>Factory products: 2A &minus; B + 3C = 9, 4A + B + 6C = 18, A + 2B &minus; C = 2. Find A, B, C.</li>
+<li>Research resources: 3R<sub>1</sub> + R<sub>2</sub> &minus; 2R<sub>3</sub> = 7, 6R<sub>1</sub> + 2R<sub>2</sub> &minus; 4R<sub>3</sub> = 14, 9R<sub>1</sub> + 3R<sub>2</sub> &minus; 6R<sub>3</sub> = 21. Find the possible allocation.</li>
+<li>Route costs: 2x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> = 6, 4x<sub>1</sub> + 2x<sub>2</sub> + 2x<sub>3</sub> = 12, 6x<sub>1</sub> + 3x<sub>2</sub> + 3x<sub>3</sub> = 15. Is the data consistent?</li></ol>
+<p><i>Input file: the 3 augmented rows of each system, 9 lines in total.</i></p>` },
+  a7q2: { t: 'Gaussian elimination with partial pivoting', topic: 'Linear systems', h: `Solve using <b>Gaussian elimination with partial pivoting</b>. Show all row interchanges and elimination steps in the output file.
+<pre>0.15x1  - 1.90x2  + 55.4x3 + 110x4  = &radic;&pi;
+0.375x1 - 0.375x2 - 14.3x3 + 17.8x4 = e^-1
+6.45x1  + 7.80x2  - 1.30x3 - 2.20x4 = &radic;2
+-5.90x1 + 6.40x2  +     x3 -    2x4 = -ln 2</pre>
+<p><i>Input file: the 4 x 4 coefficients. The right side is computed in the program.</i></p>` },
+  a7q3: { t: 'Jacobi iteration (plate temperatures)', topic: 'Linear systems', h: `The temperatures T<sub>1</sub>, T<sub>2</sub>, T<sub>3</sub>, T<sub>4</sub> at four grid points of a plate satisfy
+<pre>10T1 -   T2 +  2T3        =   6
+ -T1 + 11T2 -   T3 +  3T4 =  25
+ 2T1 -   T2 + 10T3 -   T4 = -11
+        3T2 -   T3 +  8T4 =  15</pre>
+Solve with the <b>Jacobi iterative method</b>, starting from x<sup>(0)</sup> = 0, TOL = 10<sup>&minus;3</sup> in the l<sub>&infin;</sub> norm. Show the iterations in a table.` },
+  a7q4: { t: 'Gauss-Seidel (6 equations)', topic: 'Linear systems', h: `Use the <b>Gauss&ndash;Seidel method</b>:
+<pre>  x1 + 18x2 -   x3        +  2x5        = 15
+ -x1 +  2x2 + 17x3 -   x4               = 20
+16x1 -   x2 +  2x3 -   x4        +   x6 = 12
+          x2        + 15x4 -   x5       = 18   (sheet: 15x3)
+  x1        -  2x3 +   x4 + 17x5 -   x6 = 14
+          x2 +   x3 -   x4 +  2x5 + 16x6 = 21</pre>
+Start with x<sup>(0)</sup> = 0, rearrange to a diagonally dominant system, and iterate until the l<sub>&infin;</sub> error is below 10<sup>&minus;3</sup>. Show iteration number, values and error.
+<p><i>Note: the sheet prints the 4th equation as x2 + 15x3 &minus; x5 = 18. Then no equation has a big x4 term and it cannot be made diagonally dominant, so 15x4 is used. Ask your teacher.</i></p>` },
+  a7q5: { t: 'LU decomposition', topic: 'Linear systems', h: `Solve AX = B by <b>LU decomposition</b> of A:
+<pre>    | 4  -1   2 |        | 7 |
+A = | 3   6  -2 |    B = | 9 |
+    | 2   1   5 |        | 4 |</pre>` },
+  a7q6: { t: 'SOR method (w = 1.2)', topic: 'Linear systems', h: `Use the <b>Successive Over-Relaxation (SOR)</b> method:
+<pre>12x1 -   x2 +  2x3        +   x5        =  8
+ -x1 + 13x2 -  4x3 +  2x4               = 17
+ 2x1 -   x2 + 14x3 -   x4 +   x5        = 12
+          x2 -  2x3 + 15x4 -   x5       = 20
+  x1        +   x3 -   x4 + 16x5 -   x6 = 15
+          x2 -   x3 +  2x4 +   x5 + 17x6 = 18</pre>
+Take x<sup>(0)</sup> = 0, &omega; = 1.2, TOL = 10<sup>&minus;3</sup> in the l<sub>&infin;</sub> norm. Show the iterations in a table.
+<p><i>The sheet leaves this question unnumbered; it is taken as Question 6.</i></p>` },
 };
 
 window.CHEATSHEET = `
@@ -242,6 +281,21 @@ Binary search   mid = (l+r)/2 ; if x &gt; a(mid) then l = mid+1 else r = mid
 Floyd           d(j,k) = min(d(j,k), d(j,i) + d(i,k))     middle vertex i = OUTER loop
 Base b          a(k) = mod(q,b) ; q = q/b ; k = k+1       print a(k-1) .. a(0)
 Back to decimal back = back*b + a(i)   for i = k-1, 0, -1</pre>
+
+<h3>Linear systems</h3>
+<pre>Swap rows       row = a(k,:) ; a(k,:) = a(p,:) ; a(p,:) = row
+Pivot row       p = k - 1 + maxloc(abs(a(k:n,k)), 1)
+Eliminate       a(i,:) = a(i,:) - a(i,k)/a(k,k)*a(k,:)     i = k+1..n
+Back subst.     x(i) = (a(i,n+1) - sum(a(i,i+1:n)*x(i+1:n)))/a(i,i)   i = n..1
+Zero row        0 = 0 : infinitely many    0 = nonzero : no solution
+One unknown     (a(i,n+1) - sum(a(i,1:n)*x) + a(i,i)*x(i))/a(i,i)
+Jacobi          use OLD x only: y(i) = ... ; then x = y
+Gauss-Seidel    write straight into x(i)
+SOR             x(i) = (1-w)*x(i) + w*(Gauss-Seidel value)
+Error           err = maxval(abs(new - old))   stop when err &lt; 1d-3
+LU (Doolittle)  u(i,j) = a(i,j) - sum(l(i,1:i-1)*u(1:i-1,j))
+                l(j,i) = (a(j,i) - sum(l(j,1:i-1)*u(1:i-1,i)))/u(i,i)
+                LY = B forward, then UX = Y backward</pre>
 `;
 
 window.CHECKLIST = `
